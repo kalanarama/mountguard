@@ -67,6 +67,15 @@ $('.putar').addEventListener('click', (e) => {
   w.className = 'putar'; w.append(f); b.replaceWith(w);
 });
 
+// Gulir halus hanya saat tautan diklik. Kalau dipasang di CSS (scroll-behavior), ScrollTrigger
+// salah menghitung titik awal ketika ukuran jendela berubah dan adegannya jadi tersangkut.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]'), t = a && document.getElementById(a.hash.slice(1));
+  if (!t || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); history.pushState(null, '', a.hash);
+  t.scrollIntoView({ behavior: halus ? 'auto' : 'smooth', block: 'start' });
+});
+
 // jaket 3D menyusul belakangan, halaman sudah bisa dipakai lebih dulu
 let jaket = null;
 try {
