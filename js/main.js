@@ -6,15 +6,7 @@ const halus = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const $ = (s) => document.querySelector(s);
 const layar = $('.layar'), geser = $('#suhu');
 
-let jaket = null, keadaan = { x: 0, y: 0, z: 8.7, tx: 0, ty: 0, tz: 0, geser: 0, turun: 0.07, panas: 0, angin: 0, salju: 1, angkat: { otak: 0, pemanas: 0, kipas: 0, daya: 0 } };
-try {
-  const { buatJaket } = await import('./jaket3d.js');
-  jaket = buatJaket($('#jaket'), halus); keadaan = jaket.kondisi;
-  await jaket.siap;
-} catch (e) {
-  console.warn('3D tidak tersedia, memakai gambar biasa.', e);
-  jaket = null; document.documentElement.classList.add('tanpa-3d');
-}
+const keadaan = { x: 0, y: 0, z: 8.7, tx: 0, ty: 0, tz: 0, geser: 0, turun: 0.07, panas: 0, angin: 0, salju: 1, angkat: { otak: 0, pemanas: 0, kipas: 0, daya: 0 } };
 await document.fonts.ready;
 
 // panas dan angin punya dua sumber: alur gulir, lalu simulasi di adegan terakhir
@@ -60,10 +52,6 @@ function ubahSuhu() {
 }
 geser.addEventListener('input', ubahSuhu); ubahSuhu();
 
-if (jaket) {
-  new IntersectionObserver(([e]) => (e.isIntersecting ? jaket.main() : jaket.jeda())).observe(layar);
-  if (!halus) { gsap.from(keadaan, { z: 15, y: 2.4, duration: 1.8, ease: 'power3.out', immediateRender: scrollY < 40, paused: scrollY >= 40 }); if (scrollY < 40) gsap.from('.kata', { y: 80, opacity: 0, duration: 1.2, ease: 'power3.out' }); }
-}
 if (!halus) gsap.utils.toArray('.hape img').forEach((e, i) => gsap.fromTo(e, { y: [70, 10, 100][i] }, { y: [10, -26, 22][i], ease: 'none', scrollTrigger: { trigger: '.hape', start: 'top bottom', end: 'center center', scrub: 0.6 } }));
 
 $('.putar').addEventListener('click', (e) => {
@@ -71,4 +59,17 @@ $('.putar').addEventListener('click', (e) => {
   f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.video}?autoplay=1&rel=0`; f.title = 'Video MOUNTGUARD'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
   w.className = 'putar'; w.append(f); b.replaceWith(w);
 });
+
+// jaket 3D menyusul belakangan, halaman sudah bisa dipakai lebih dulu
+let jaket = null;
+try {
+  const { buatJaket } = await import('./jaket3d.js');
+  jaket = buatJaket($('#jaket'), halus, keadaan);
+  await jaket.siap;
+  jaket.gambar(performance.now());
+  document.documentElement.classList.add('siap-3d');
+  new IntersectionObserver(([e]) => (e.isIntersecting ? jaket.main() : jaket.jeda())).observe(layar);
+} catch (e) {
+  console.warn('3D tidak tersedia, memakai gambar biasa.', e);
+}
 window.mg = { tl, keadaan, jaket };

@@ -84,7 +84,7 @@ const F_KOMPONEN = /* glsl */ `
   }
 `;
 
-export function buatJaket(kanvas, halus) {
+export function buatJaket(kanvas, halus, kondisi) {
   const r = new THREE.WebGLRenderer({ canvas: kanvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   r.setPixelRatio(Math.min(window.devicePixelRatio, 2)); r.setClearColor(0, 0);
   const layar = new THREE.Scene(), kamera = new THREE.PerspectiveCamera(32, 1, 0.1, 60), badan = new THREE.Group();
@@ -105,7 +105,7 @@ export function buatJaket(kanvas, halus) {
   const lembar = new THREE.PlaneGeometry(SX, SY, 130, 146);
   badan.add(new THREE.Mesh(lembar, bahan(F_JAKET)), new THREE.Mesh(lembar, bahan(F_PUNGGUNG, { uSisi: { value: 1 } })));
 
-  const angkat = { otak: 0, pemanas: 0, kipas: 0, daya: 0 }, lepas = [];
+  const { angkat } = kondisi, lepas = [];
   for (const k of KOMPONEN) {
     const [x0, y0, x1, y1] = k.kotak, [cx, cy] = px((x0 + x1) / 2, (y0 + y1) / 2);
     const bidang = new THREE.PlaneGeometry(((x1 - x0) / LEBAR) * SX, ((y1 - y0) / TINGGI) * SY, 10, 10).translate(cx, cy, 0);
@@ -134,7 +134,6 @@ export function buatJaket(kanvas, halus) {
   const udara = titik(140, '#2f9fd0', 0.075, (i) => [i % 2 ? 643 : 221, acak(0, 6.28), acak(0.1, 1), Math.random()]);
   layar.add(salju.o); badan.add(udara.o);
 
-  const kondisi = { x: 0, y: 0, z: 8.7, tx: 0, ty: 0, tz: 0, geser: 0, turun: 0.07, panas: 0, angin: 0, salju: 1, angkat };
   let w = 1, h = 1, mx = 0, my = 0, hx = 0, hy = 0, lalu = 0;
   function ukur() { w = kanvas.clientWidth || 1; h = kanvas.clientHeight || 1; r.setSize(w, h, false); }
   addEventListener('resize', ukur); ukur();
@@ -161,5 +160,5 @@ export function buatJaket(kanvas, halus) {
   }
   const siap = Promise.all(['jaket-kedalaman', 'jaket-dasar', 'jaket-hangat', 'jaket-mati'].map(tekstur)).then(([d, b, n, m]) => { d.minFilter = THREE.LinearFilter; d.generateMipmaps = false; Object.assign(u.uDalam, { value: d }); u.uDasar.value = b; u.uHangat.value = n; u.uMati.value = m; });
   let jalan = false; const putar = (ms) => { if (jalan) { gambar(ms); requestAnimationFrame(putar); } };
-  return { kondisi, siap, main() { if (!jalan) { jalan = true; requestAnimationFrame(putar); } }, jeda() { jalan = false; }, gambar };
+  return { siap, main() { if (!jalan) { jalan = true; requestAnimationFrame(putar); } }, jeda() { jalan = false; }, gambar };
 }
