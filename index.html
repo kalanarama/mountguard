@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOUNTGUARD | Jaket pintar untuk pendaki Indonesia</title>
+<meta name="description" content="MOUNTGUARD, jaket pendaki yang mengatur hangat dan ventilasi secara otomatis, tanpa perlu internet. Konsep prototipe dari VISANTARA Technologies.">
+<meta name="theme-color" content="#bfe0f6">
+<meta property="og:title" content="MOUNTGUARD">
+<meta property="og:description" content="Jaket pintar yang mengatur hangatnya sendiri, untuk pendaki Indonesia.">
+<link rel="icon" href="img/ikon.svg" type="image/svg+xml">
+<link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<noscript><link rel="stylesheet" href="css/tanpa-js.css"></noscript>
+</head>
+<body>
+<header class="nav">
+  <a class="merek" href="#atas" aria-label="MOUNTGUARD, ke atas"><svg viewBox="0 0 31 18" aria-hidden="true"><path d="M0 18 11 0l6 9 4-5 10 14h-8L12 8 6 18z"/></svg>MOUNTGUARD</a>
+  <nav aria-label="Utama"><a href="#cara-kerja">Cara kerja</a><a href="#aplikasi">Aplikasi</a><a href="#harga">Harga</a><a href="#kontak">Kontak</a></nav>
+</header>
+
+<main id="atas">
+<section class="panggung" aria-label="Mengenal MOUNTGUARD">
+  <span class="jangkar" id="cara-kerja" style="--p:.29"></span>
+  <span class="jangkar" id="simulasi" style="--p:.93"></span>
+  <div class="layar">
+    <h1 class="kata">MOUNTGUARD</h1>
+    <svg class="gunung" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path class="g1" d="M0 420V230l120-70 90 44 150-120 110 86 90-40 130-110 120 104 90-34 140-104 130 118 100-46 120 60 210-88v390z"/>
+      <path class="g2" d="M0 420V300l170-84 110 58 160-104 150 112 130-52 150 70 170-122 140 110 150-60 270 96v96z"/>
+      <path class="g3" d="M0 420v-70l220-44 240 40 260-52 250 48 300-56 330 62v72z"/>
+    </svg>
+    <img class="cadangan" src="img/jaket-hangat.webp" width="948" height="1068" alt="">
+    <canvas id="jaket" role="img" aria-label="Jaket MOUNTGUARD terbuka, terlihat sensor, pemanas, kipas, dan power bank di dalamnya"></canvas>
+
+    <article class="teks buka" data-adegan="buka">
+      <p class="besar">Jaket pintar yang mengatur hangatnya sendiri.</p>
+      <div class="aksi"><a class="tombol" href="#simulasi">Coba simulasinya</a><a class="tombol garis" href="#video">Tonton video</a></div>
+    </article>
+    <article class="teks kiri" data-adegan="masalah">
+      <h2>Dingin di gunung bisa bahaya</h2>
+      <p class="angka">31</p>
+      <p>pendaki Bawakaraeng dievakuasi pada Agustus 2026, dan hipotermia jadi salah satu penyebabnya.</p>
+      <p class="kecil">Sumber: ANTARA News, 18 Agustus 2026</p>
+    </article>
+    <article class="teks kiri" data-adegan="sensor">
+      <h2>Membaca suhu</h2>
+      <p>Satu sensor di dalam jaket membaca suhu di dekat tubuhmu. Satu lagi di lengan membaca suhu udara.</p>
+    </article>
+    <article class="teks kanan" data-adegan="otak">
+      <h2>Memutuskan sendiri</h2>
+      <p>ESP32 menghitung kebutuhanmu langsung di dalam jaket, jadi tidak perlu sinyal. Driver MOSFET lalu mengatur dayanya.</p>
+    </article>
+    <article class="teks kiri" data-adegan="pemanas">
+      <h2>Menghangatkan</h2>
+      <p>Saat udara dingin, dua elemen pemanas dirancang menyala otomatis, sekuat yang dibutuhkan.</p>
+    </article>
+    <article class="teks kanan" data-adegan="kipas">
+      <h2>Mendinginkan</h2>
+      <p>Saat tubuh kepanasan di tanjakan, kipas mini mengalirkan udara supaya keringat tidak terjebak di dalam.</p>
+    </article>
+    <article class="teks kiri" data-adegan="daya">
+      <h2>Menghemat daya</h2>
+      <p>Satu power bank menghidupkan semuanya. Manajemen baterai menurunkan daya saat pemanas tidak diperlukan.</p>
+    </article>
+    <article class="teks kanan coba" data-adegan="coba">
+      <h2>Coba ubah suhunya</h2>
+      <div class="alat">
+        <output class="suhu" id="suhu-angka" for="suhu">8°C</output>
+        <p class="status" id="status" data-jenis="dingin" aria-live="polite"><b>Udara dingin</b><span>Pemanas menyala otomatis</span></p>
+        <input type="range" id="suhu" min="0" max="26" step="1" value="8" aria-label="Suhu udara dalam derajat Celsius">
+        <div class="meter"><span>Pemanas</span><i><b id="m-panas" style="width:60%"></b></i><strong id="n-panas">60%</strong></div>
+        <div class="meter biru"><span>Ventilasi</span><i><b id="m-angin" style="width:0"></b></i><strong id="n-angin">Mati</strong></div>
+      </div>
+      <p class="kecil">Simulasi konsep. Persentasenya contoh, belum hasil uji.</p>
+    </article>
+    <div class="laju" aria-hidden="true"><i id="laju"></i></div>
+  </div>
+</section>
+
+<section class="pita gelap" id="aplikasi">
+  <div class="isi dua">
+    <div>
+      <h2>Atur dari HP, tanpa internet</h2>
+      <p>Jaket tersambung ke HP lewat Bluetooth. Pantau suhu dan baterai, ambil alih kontrol kapan pun, dan terima peringatan kalau suhu turun terlalu jauh.</p>
+      <ul class="daftar"><li><b>Otomatis</b>Jaket mengatur sendiri sesuai suhu.</li><li><b>Peringatan dini</b>Muncul saat suhu turun ke batas bahaya.</li><li><b>Manual</b>Pemanas dan ventilasi kamu atur sendiri.</li></ul>
+    </div>
+    <div class="hape">
+      <img src="img/aplikasi-dingin.webp" width="472" height="880" loading="lazy" alt="Aplikasi mode otomatis: suhu udara 8 derajat, pemanas 60 persen">
+      <img src="img/aplikasi-bahaya.webp" width="472" height="880" loading="lazy" alt="Aplikasi memberi peringatan bahaya dingin: suhu udara 4 derajat, pemanas 100 persen">
+      <img src="img/aplikasi-manual.webp" width="472" height="880" loading="lazy" alt="Aplikasi mode manual: ventilasi diatur 50 persen">
+    </div>
+  </div>
+</section>
+
+<section class="pita" id="harga">
+  <div class="isi">
+    <h2>Beli, atau sewa dulu</h2>
+    <div class="harga">
+      <div class="oranye"><h3>Beli</h3><p class="rp">Rp3,5 juta</p><p>per jaket, sekali bayar. Aplikasi HP sudah termasuk, tanpa biaya bulanan.</p></div>
+      <div class="langit"><h3>Sewa</h3><p class="rp">Rp100 ribu</p><p>per hari, lewat mitra penyewaan alat gunung. Cocok untuk yang naik gunung sesekali.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pita abu" id="video">
+  <div class="isi">
+    <h2>Lihat ceritanya dalam 53 detik</h2>
+    <button class="putar" type="button" data-video="Se728ZYbL_g"><img src="img/video.webp" width="1280" height="720" loading="lazy" alt=""><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Putar video</span></button>
+    <p class="kecil"><a href="https://youtu.be/Se728ZYbL_g">Buka di YouTube</a></p>
+  </div>
+</section>
+
+<section class="pita" id="tanya">
+  <div class="isi">
+    <h2>Yang sering ditanyakan</h2>
+    <dl class="tanya">
+      <div><dt>Apakah sudah bisa dibeli?</dt><dd>Belum. Prototipenya masih disempurnakan supaya lebih ringan, lebih awet baterainya, dan lebih tahan air.</dd></div>
+      <div><dt>Apakah tahan air?</dt><dd>Lapisan luar dan kotak komponennya dirancang tahan air. Ini masih perlu dibuktikan lewat uji lapangan.</dd></div>
+      <div><dt>Perlu sinyal atau paket data?</dt><dd>Tidak. Jaket bekerja sendiri, dan HP tersambung lewat Bluetooth.</dd></div>
+      <div><dt>Bisa menggantikan perlengkapan gunung?</dt><dd>Tidak. Tetap bawa jas hujan, baju kering, kantong tidur, dan perlengkapan darurat.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="pita akhir" id="kontak">
+  <svg class="gunung" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="g1" d="M0 420V230l120-70 90 44 150-120 110 86 90-40 130-110 120 104 90-34 140-104 130 118 100-46 120 60 210-88v390z"/><path class="g3" d="M0 420v-70l220-44 240 40 260-52 250 48 300-56 330 62v72z"/></svg>
+  <div class="isi">
+    <h2>Naik dengan aman, pulang dengan selamat</h2>
+    <p>Mau jadi yang pertama mencoba? Nomor WhatsApp tim MOUNTGUARD segera dipasang di sini.</p>
+    <a class="tombol" href="https://youtu.be/Se728ZYbL_g">Tonton video</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="isi"><p><b>MOUNTGUARD</b> oleh VISANTARA Technologies</p><p>Proyek mata kuliah kewirausahaan. Gambar produk adalah ilustrasi konsep.</p></div></footer>
+
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/SplitText.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
