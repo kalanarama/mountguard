@@ -54,6 +54,13 @@ geser.addEventListener('input', ubahSuhu); ubahSuhu();
 
 if (!halus) gsap.utils.toArray('.hape img').forEach((e, i) => gsap.fromTo(e, { y: [70, 10, 100][i] }, { y: [10, -26, 22][i], ease: 'none', scrollTrigger: { trigger: '.hape', start: 'top bottom', end: 'center center', scrub: 0.6 } }));
 
+if (!halus) {
+  const st = { trigger: '.obrolan', start: 'top 85%', end: 'top 25%', scrub: 0.6 };
+  gsap.from('.obrolan', { y: 160, ease: 'none', scrollTrigger: st });
+  gsap.from('.obrolan .b', { y: 24, scale: 0.9, autoAlpha: 0, stagger: 0.4, scrollTrigger: { trigger: '.obrolan', start: 'top 62%', toggleActions: 'play none none none' } });
+  gsap.from('.depan use', { x: -130, ease: 'none', scrollTrigger: { ...st, end: 'bottom bottom' } });
+}
+
 $('.putar').addEventListener('click', (e) => {
   const b = e.currentTarget, f = document.createElement('iframe'), w = document.createElement('div');
   f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.video}?autoplay=1&rel=0`; f.title = 'Video MOUNTGUARD'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
